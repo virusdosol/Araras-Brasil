@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Araras do Brasil · Mapa de ocorrências</title>
+  <meta name="description" content="Mapa interativo das ocorrências de arara-canindé, arara-vermelha e arara-azul no Brasil desde 1866.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="painel">
+      <header class="marca">
+        <div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <h1>Araras do Brasil</h1>
+          <p class="sub">Registros de 1866 a 2026</p>
+        </div>
+      </header>
+
+      <nav class="abas" role="tablist" aria-label="Espécies" id="abas"></nav>
+
+      <section class="cards" id="cards" role="tabpanel" aria-live="polite"></section>
+
+      <footer class="rodape">
+        <p id="status" role="status">Carregando registros…</p>
+        <p>Dados do <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a>. Cada ponto é um registro de observação ou de coleção.</p>
+      </footer>
+    </aside>
+
+    <main class="mapa-area">
+      <div id="mapa"></div>
+
+      <div class="filtros" id="filtros" role="group" aria-label="Espécies exibidas no mapa"></div>
+
+      <div class="controles-mapa">
+        <div class="grupo" role="group" aria-label="Forma de exibição">
+          <button type="button" id="btn-individuos" class="ativo" aria-pressed="true" title="Indivíduos" aria-label="Mostrar indivíduos">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          </button>
+          <button type="button" id="btn-areas" aria-pressed="false" title="Áreas" aria-label="Mostrar áreas">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+          </button>
+        </div>
+
+        <select id="tamanho-celula" class="escondido" aria-label="Tamanho da área" title="Tamanho da área">
+          <option value="0.25">Pequena</option>
+          <option value="0.5" selected>Média</option>
+          <option value="1">Grande</option>
+        </select>
+
+        <button type="button" id="btn-localizar" class="botao-local" title="Mostrar onde estou" aria-label="Mostrar onde estou">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        </button>
+        <p id="status-local" class="aviso" role="status"></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/especies.js"></script>
+  <script src="js/gbif.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
