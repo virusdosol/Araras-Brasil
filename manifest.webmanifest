@@ -1,0 +1,17 @@
+{
+  "name": "Araras do Brasil",
+  "short_name": "Araras",
+  "description": "Mapa das ocorrências de arara-canindé, arara-vermelha e arara-azul no Brasil desde 1866.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1812",
+  "theme_color": "#0d1812",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
